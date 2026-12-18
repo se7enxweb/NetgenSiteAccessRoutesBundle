@@ -38,6 +38,11 @@
         "test": "@php vendor/bin/phpunit --colors=always"
     },
     "replace": {
-        "netgen/siteaccess-routes-bundle": "*"
+        "netgen/siteaccess-routes-bundle": "self.version"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-ibexa6": "5.0.x-dev"
+        }
     }
 }
