@@ -27,14 +27,14 @@ final class SiteAccessGroupVoterTest extends TestCase
      * @covers \Netgen\Bundle\SiteAccessRoutesBundle\Matcher\Voter\SiteAccessGroupVoter::__construct
      * @covers \Netgen\Bundle\SiteAccessRoutesBundle\Matcher\Voter\SiteAccessGroupVoter::vote
      *
-     * @dataProvider voteProvider
+     * @dataProvider provideVoteCases
      */
     public function testVote(string $siteAccess, array $groupConfig, ?bool $vote): void
     {
         self::assertSame($vote, $this->voter->vote($siteAccess, $groupConfig));
     }
 
-    public function voteProvider(): array
+    public static function provideVoteCases(): iterable
     {
         return [
             ['cro', ['cro', 'backend'], VoterInterface::ABSTAIN],

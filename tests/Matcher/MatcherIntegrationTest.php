@@ -33,14 +33,14 @@ final class MatcherIntegrationTest extends TestCase
      * @covers \Netgen\Bundle\SiteAccessRoutesBundle\Matcher\Matcher::__construct
      * @covers \Netgen\Bundle\SiteAccessRoutesBundle\Matcher\Matcher::isAllowed
      *
-     * @dataProvider isAllowedProvider
+     * @dataProvider provideIsAllowedCases
      */
     public function testIsAllowed(string $siteAccess, array $routeConfig, bool $isAllowed): void
     {
         self::assertSame($isAllowed, $this->matcher->isAllowed($siteAccess, $routeConfig));
     }
 
-    public function isAllowedProvider(): array
+    public static function provideIsAllowedCases(): iterable
     {
         return [
             ['eng', ['eng'], true],

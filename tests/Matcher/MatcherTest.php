@@ -32,7 +32,7 @@ final class MatcherTest extends TestCase
      * @covers \Netgen\Bundle\SiteAccessRoutesBundle\Matcher\Matcher::__construct
      * @covers \Netgen\Bundle\SiteAccessRoutesBundle\Matcher\Matcher::isAllowed
      *
-     * @dataProvider isAllowedProvider
+     * @dataProvider provideIsAllowedCases
      */
     public function testIsAllowed(array $voterResults, bool $isAllowed): void
     {
@@ -46,7 +46,7 @@ final class MatcherTest extends TestCase
         self::assertSame($isAllowed, $this->matcher->isAllowed('cro', []));
     }
 
-    public function isAllowedProvider(): array
+    public static function provideIsAllowedCases(): iterable
     {
         return [
             [[true, true, true], true],

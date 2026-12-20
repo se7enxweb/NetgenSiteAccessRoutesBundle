@@ -21,14 +21,14 @@ final class DefaultSiteAccessVoterTest extends TestCase
      * @covers \Netgen\Bundle\SiteAccessRoutesBundle\Matcher\Voter\DefaultSiteAccessVoter::__construct
      * @covers \Netgen\Bundle\SiteAccessRoutesBundle\Matcher\Voter\DefaultSiteAccessVoter::vote
      *
-     * @dataProvider voteProvider
+     * @dataProvider provideVoteCases
      */
     public function testVote(string $siteAccess, array $groupConfig, ?bool $vote): void
     {
         self::assertSame($vote, $this->voter->vote($siteAccess, $groupConfig));
     }
 
-    public function voteProvider(): array
+    public static function provideVoteCases(): iterable
     {
         return [
             ['cro', ['_default'], VoterInterface::ABSTAIN],

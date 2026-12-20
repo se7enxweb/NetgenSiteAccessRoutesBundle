@@ -20,14 +20,14 @@ final class SiteAccessVoterTest extends TestCase
     /**
      * @covers \Netgen\Bundle\SiteAccessRoutesBundle\Matcher\Voter\SiteAccessVoter::vote
      *
-     * @dataProvider voteProvider
+     * @dataProvider provideVoteCases
      */
     public function testVote(string $siteAccess, array $groupConfig, ?bool $vote): void
     {
         self::assertSame($vote, $this->voter->vote($siteAccess, $groupConfig));
     }
 
-    public function voteProvider(): array
+    public static function provideVoteCases(): iterable
     {
         return [
             ['cro', ['cro', 'eng'], true],

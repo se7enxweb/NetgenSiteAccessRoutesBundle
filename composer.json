@@ -18,7 +18,7 @@
     ],
     "require": {
         "php": "^7.4 || ^8.0",
-        "ibexa/core": "^4.0"
+        "se7enxweb/exponential-platform-dxp-core": "^4.6.33.1"
     },
     "replace": {
         "netgen/siteaccess-routes-bundle": "self.version"

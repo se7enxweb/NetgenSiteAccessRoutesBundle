@@ -26,7 +26,7 @@ final class DefaultSiteAccessVoter implements VoterInterface
             return VoterInterface::ABSTAIN;
         }
 
-        if (in_array(static::DEFAULT_KEY, $routeConfig, true)) {
+        if (in_array(self::DEFAULT_KEY, $routeConfig, true)) {
             return true;
         }
 
