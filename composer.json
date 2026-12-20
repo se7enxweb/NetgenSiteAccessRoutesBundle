@@ -1,5 +1,5 @@
 {
-    "name": "netgen/siteaccess-routes-bundle",
+    "name": "se7enxweb/siteaccess-routes-bundle",
     "description": "Netgen Siteaccess Routes Bundle is an eZ Publish / eZ Platform bundle which allows you to specify in which siteaccesses or siteaccess groups can a route be used",
     "type": "ezplatform-bundle",
     "license": "GPL-2.0",
@@ -10,18 +10,24 @@
         }
     ],
     "require": {
+        "php": "^7.1 || ^8.0",
         "ezsystems/ezpublish-kernel": "*"
+    },
+    "replace": {
+        "netgen/siteaccess-routes-bundle": "self.version"
     },
     "require-dev": {
         "ezsystems/ezpublish-kernel": "^6.0",
         "phpunit/phpunit": "^5.7|^6.5"
     },
     "autoload": {
-        "psr-4": {"Netgen\\Bundle\\SiteAccessRoutesBundle\\": ""}
+        "psr-4": {
+            "Netgen\\Bundle\\SiteAccessRoutesBundle\\": ""
+        }
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "1.x-dev"
+            "dev-1.x": "1.x-dev"
         }
     }
 }
